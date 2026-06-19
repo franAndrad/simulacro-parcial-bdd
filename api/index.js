@@ -25,10 +25,24 @@ app.post('/api/query', async (req, res) => {
 
   try {
     const pool = await sql.connect(config);
-    const result = await pool.request().query(query);
-    res.json({ success: true, data: result.recordset || [], rowsAffected: result.rowsAffected });
+    const transaction = new sql.Transaction(pool);
+    await transaction.begin();
+
+    try {
+      const request = new sql.Request(transaction);
+      const result = await request.query(query);
+      
+      // Siempre hacemos rollback para no afectar a otras consultas del examen
+      await transaction.rollback();
+      
+      res.json({ success: true, data: result.recordset || [], rowsAffected: result.rowsAffected });
+    } catch (err) {
+      // Si la consulta falla (ej. error de sintaxis), también hacemos rollback
+      await transaction.rollback();
+      res.status(400).json({ success: false, error: err.message });
+    }
   } catch (err) {
-    res.status(400).json({ success: false, error: err.message });
+    res.status(500).json({ success: false, error: 'Error connecting or starting transaction: ' + err.message });
   }
 });
 

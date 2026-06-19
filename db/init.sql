@@ -76,7 +76,7 @@ CREATE TABLE CARACTxMOTO (
     Cod_unidad INT,
     Valor VARCHAR(50),
     PRIMARY KEY (Modelo, Marca, Cod_caracteristica),
-    FOREIGN KEY (Modelo, Marca) REFERENCES MOTOS(Modelo, Marca),
+    FOREIGN KEY (Modelo, Marca) REFERENCES MOTOS(Modelo, Marca) ON DELETE CASCADE,
     FOREIGN KEY (Cod_caracteristica) REFERENCES CARACTERISTICAS(Cod),
     FOREIGN KEY (Cod_unidad) REFERENCES UNIDADES(Cod)
 );
@@ -92,7 +92,7 @@ CREATE TABLE VENTAS (
     Tipo_doc_cli VARCHAR(10),
     Nro_doc_cli INT,
     PRIMARY KEY (Nro_Ticket, Modelo, Marca),
-    FOREIGN KEY (Modelo, Marca) REFERENCES MOTOS(Modelo, Marca),
+    FOREIGN KEY (Modelo, Marca) REFERENCES MOTOS(Modelo, Marca) ON DELETE CASCADE,
     FOREIGN KEY (Cod_forma_pago) REFERENCES FORMAS_PAGO(Cod),
     FOREIGN KEY (Legajo_vend) REFERENCES EMPLEADOS(Legajo),
     FOREIGN KEY (Tipo_doc_cli, Nro_doc_cli) REFERENCES CLIENTES(Tipo_doc, Nro_doc)

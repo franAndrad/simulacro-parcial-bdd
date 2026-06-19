@@ -47,5 +47,5 @@ docker compose down
 
 ## 🐛 Solución de Problemas Comunes
 
-- **El frontend no carga o el puerto no responde:** 
-  Asegúrate de que en el archivo `frontend/vite.config.js` esté configurada la opción `server: { host: true }`. Esto permite que Vite escuche en todas las interfaces de red (0.0.0.0) del contenedor Docker, de modo que el host (tu máquina) pueda acceder a través del puerto mapeado (5175). *(Nota: Esto ya fue solucionado y debería funcionar correctamente).*
+- **El frontend no carga o el puerto no responde:**
+  Asegúrate de que en el archivo `frontend/vite.config.js` esté configurada la opción `server: { host: true }`. Esto permite que Vite escuche en todas las interfaces de red (0.0.0.0) del contenedor Docker, de modo que el host (tu máquina) pueda acceder a través del puerto mapeado (5175). _(Nota: Esto ya fue solucionado y debería funcionar correctamente)._
