@@ -113,6 +113,150 @@ const PDF_QUESTIONS = [
     ]
   },
   {
+    id: 107,
+    type: 'multiple',
+    question: "Pregunta 1: ¿Cuál de las siguientes situaciones NO viola la integridad referencial?",
+    options: [
+      { id: 'a', text: 'Insertar una fila en una tabla hija con un valor de FK que no existe en la tabla padre.' },
+      { id: 'b', text: 'Eliminar una fila padre que tiene filas hijas asociadas, cuando la regla es RESTRICT.' },
+      { id: 'c', text: 'Actualizar la PK de una tabla padre cuando no existe ninguna fila hija con ese valor.', correct: true },
+      { id: 'd', text: 'Insertar una fila en una tabla hija con FK en NULL, cuando la columna permite nulos.', correct: true },
+      { id: 'e', text: 'Insertar una fila con PK duplicada en la tabla padre.' }
+    ]
+  },
+  {
+    id: 108,
+    type: 'multiple',
+    question: "Pregunta 2: Indicá cuáles de las siguientes afirmaciones sobre la restricción CHECK son correctas:",
+    options: [
+      { id: 'a', text: 'CHECK se especifica como parte de la sentencia CREATE TABLE o ALTER TABLE.', correct: true },
+      { id: 'b', text: 'CHECK puede comparar el valor de una columna con el valor de otra columna de la misma tabla.', correct: true },
+      { id: 'c', text: 'CHECK puede referenciar datos de otras tablas para validar el valor ingresado.' },
+      { id: 'd', text: 'Si un INSERT viola un CHECK, el DBMS rechaza la operación y devuelve un error.', correct: true },
+      { id: 'e', text: 'CHECK y NOT NULL son equivalentes y producen el mismo efecto.' }
+    ]
+  },
+  {
+    id: 109,
+    type: 'multiple',
+    question: "Pregunta 3: Ante la eliminación de una fila padre, ¿qué ocurre con las filas hijas según cada regla?",
+    options: [
+      { id: 'a', text: 'CASCADE: las filas hijas se eliminan automáticamente junto con la fila padre.', correct: true },
+      { id: 'b', text: 'RESTRICT: las filas hijas se ponen en NULL automáticamente.' },
+      { id: 'c', text: 'SET NULL: el valor de la FK en las filas hijas pasa a NULL.', correct: true },
+      { id: 'd', text: 'SET DEFAULT: el valor de la FK en las filas hijas toma el valor por defecto definido para esa columna.', correct: true },
+      { id: 'e', text: 'RESTRICT: la eliminación se permite aunque existan filas hijas.' }
+    ]
+  },
+  {
+    id: 110,
+    type: 'multiple',
+    question: "Pregunta 4: Analizá el comando CREATE VIEW v_motos_caras y señalá las afirmaciones verdaderas:",
+    options: [
+      { id: 'a', text: 'La vista v_motos_caras almacena físicamente las filas que cumplen la condición.' },
+      { id: 'b', text: 'Si se agrega una moto con Precio = 400000 a la tabla Motos, aparecerá en la vista.', correct: true },
+      { id: 'c', text: 'Es posible hacer SELECT * FROM v_motos_caras exactamente igual que sobre una tabla.', correct: true },
+      { id: 'd', text: 'La definición de la vista (la consulta SQL) se guarda en el diccionario de datos.', correct: true },
+      { id: 'e', text: 'Al eliminar la tabla Motos, la vista sigue funcionando correctamente.' }
+    ]
+  },
+  {
+    id: 111,
+    type: 'multiple',
+    question: "Pregunta 5: ¿Cuáles de los siguientes objetos están contenidos en el catálogo del sistema (diccionario de datos)?",
+    options: [
+      { id: 'a', text: 'Nombre y propietario de cada tabla de la base de datos.', correct: true },
+      { id: 'b', text: 'Los datos almacenados por los usuarios en las tablas.' },
+      { id: 'c', text: 'Los privilegios concedidos a cada usuario sobre los objetos de la BD.', correct: true },
+      { id: 'd', text: 'La definición (consulta SQL) de cada vista creada.', correct: true },
+      { id: 'e', text: 'El contenido de los archivos de log del sistema operativo.' }
+    ]
+  },
+  {
+    id: 112,
+    type: 'multiple',
+    question: "Pregunta 6: Señalá las afirmaciones correctas sobre las restricciones de actualización de las vistas:",
+    options: [
+      { id: 'a', text: 'Una vista simple que refleja una sola tabla generalmente permite INSERT, UPDATE y DELETE.', correct: true },
+      { id: 'b', text: 'Una vista definida con GROUP BY siempre puede actualizarse sin restricciones.' },
+      { id: 'c', text: 'Si una vista une varias tablas con JOIN, el DBMS puede no saber a cuál tabla enviar la actualización.', correct: true },
+      { id: 'd', text: 'Todas las vistas definidas en el estándar SQL son actualizables.' },
+      { id: 'e', text: 'Una vista de solo lectura puede consultarse con SELECT pero no modificarse con DML.', correct: true }
+    ]
+  },
+  {
+    id: 113,
+    type: 'multiple',
+    question: "Pregunta 7: Observá el fragmento CREATE PROCEDURE sp_actualizar_precio y señalá las correctas:",
+    options: [
+      { id: 'a', text: 'El procedimiento acepta dos parámetros de entrada: el modelo y el porcentaje de aumento.', correct: true },
+      { id: 'b', text: 'Si no existe ninguna moto con el modelo indicado, el procedimiento lanza un error automáticamente.' },
+      { id: 'c', text: 'El procedimiento modifica directamente datos de la tabla Motos.', correct: true },
+      { id: 'd', text: 'Para ejecutar este procedimiento se usa la sentencia EXEC sp_actualizar_precio.', correct: true },
+      { id: 'e', text: 'El procedimiento devuelve como resultado las filas actualizadas de la tabla Motos.' }
+    ]
+  },
+  {
+    id: 114,
+    type: 'multiple',
+    question: "Pregunta 8: ¿Cuáles de las siguientes afirmaciones sobre los triggers son correctas?",
+    options: [
+      { id: 'a', text: 'Un trigger se activa automáticamente cuando ocurre un evento INSERT, UPDATE o DELETE en la tabla asociada.', correct: true },
+      { id: 'b', text: 'Una desventaja de los triggers es que generan reglas ocultas que el programador no controla directamente.', correct: true },
+      { id: 'c', text: 'Los triggers no pueden contener sentencias SQL de modificación de datos (DML).' },
+      { id: 'd', text: 'Usar triggers para almacenar reglas comerciales evita duplicar esa lógica en varios programas de aplicación.', correct: true },
+      { id: 'e', text: 'Los triggers se ejecutan únicamente cuando el usuario los llama de forma explícita.' }
+    ]
+  },
+  {
+    id: 115,
+    type: 'multiple',
+    question: "Pregunta 9: Sobre la gestión de privilegios en SQL, señalá las afirmaciones correctas:",
+    options: [
+      { id: 'a', text: 'La sentencia GRANT permite otorgar privilegios de SELECT, INSERT, UPDATE o DELETE sobre un objeto.', correct: true },
+      { id: 'b', text: 'Un usuario que recibió SELECT con GRANT OPTION puede transferir ese privilegio a otro usuario.', correct: true },
+      { id: 'c', text: 'La sentencia REVOKE solo puede ser ejecutada por el usuario que otorgó el privilegio originalmente.' },
+      { id: 'd', text: 'Si se revoca un privilegio a un usuario que lo transfirió a otro, el segundo también lo pierde.', correct: true },
+      { id: 'e', text: 'Todo usuario de la base de datos tiene por defecto privilegios de SELECT sobre todas las tablas.' }
+    ]
+  },
+  {
+    id: 116,
+    type: 'multiple',
+    question: "Pregunta 10: ¿Cuáles de las siguientes afirmaciones sobre COMMIT y ROLLBACK son correctas?",
+    options: [
+      { id: 'a', text: 'COMMIT confirma todos los cambios realizados durante la transacción y los hace permanentes.', correct: true },
+      { id: 'b', text: 'ROLLBACK deshace todos los cambios efectuados desde el inicio de la transacción.', correct: true },
+      { id: 'c', text: 'Luego de un COMMIT, es posible deshacer los cambios con un ROLLBACK posterior.' },
+      { id: 'd', text: 'El log de transacciones guarda imágenes "antes" y "después" de cada fila modificada.', correct: true },
+      { id: 'e', text: 'Si el programa termina abruptamente sin COMMIT, el DBMS realiza un ROLLBACK automático.', correct: true }
+    ]
+  },
+  {
+    id: 117,
+    type: 'multiple',
+    question: "Pregunta 11: Señalá cuáles de los siguientes escenarios corresponden al problema de la actualización perdida:",
+    options: [
+      { id: 'a', text: 'Dos transacciones leen el mismo stock, cada una descuenta su pedido, y la segunda sobreescribe el resultado de la primera.', correct: true },
+      { id: 'b', text: 'Una transacción lee datos que otra transacción modificó pero todavía no confirmó.' },
+      { id: 'c', text: 'Una transacción lee el mismo dato dos veces y obtiene valores diferentes porque otra transacción realizó un COMMIT.' },
+      { id: 'd', text: 'Dos programas leen el mismo saldo bancario y ambos realizan un depósito calculado sobre ese saldo inicial, perdiendo uno.', correct: true },
+      { id: 'e', text: 'Un usuario consulta un informe y, mientras lo revisa, otra transacción inserta una fila nueva que cambia el total.' }
+    ]
+  },
+  {
+    id: 118,
+    type: 'multiple',
+    question: "Pregunta 12: Sobre el cerramiento (locking), señalá las afirmaciones correctas:",
+    options: [
+      { id: 'a', text: 'El cierre compartido permite que varias transacciones lean los mismos datos simultáneamente.', correct: true },
+      { id: 'b', text: 'El cierre exclusivo se aplica cuando una transacción desea modificar datos, bloqueando el acceso de otras.', correct: true },
+      { id: 'c', text: 'El cerramiento a nivel de fila permite mayor concurrencia que el cerramiento a nivel de tabla.', correct: true },
+      { id: 'd', text: 'Un interbloqueo (deadlock) ocurre cuando dos transacciones se esperan mutuamente para liberar recursos.', correct: true },
+      { id: 'e', text: 'El parámetro "plazo de cierre" define cuántas filas puede bloquear simultáneamente una transacción.' }
+    ]
+  },
+  {
     id: 7,
     type: 'practical',
     question: "7. Mostrar apellido, nombre y fecha de nacimiento de los empleados nacidos entre los años 1990 y 2000, con apellidos que comiencen con A o B. Ordenar el listado en forma alfabética por apellido y nombre.",
