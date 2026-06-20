@@ -277,3 +277,46 @@ body {
   outline: none;
   border-color: var(--primary);
 }
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    padding: 1.5rem 1rem;
+    border-right: none;
+    border-bottom: 1px solid var(--glass-border);
+    height: auto;
+  }
+
+  .sidebar h1 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .main-content {
+    padding: 1rem;
+    overflow-x: hidden;
+  }
+
+  .header h2 {
+    font-size: 1.5rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .result-table th, .result-table td {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+}

@@ -9,6 +9,13 @@ export default defineConfig({
     port: 5173,
     watch: {
       usePolling: true
+    },
+    allowedHosts: ['.loca.lt', 'all'],
+    proxy: {
+      '/api': {
+        target: 'http://api:3000',
+        changeOrigin: true
+      }
     }
   }
 })

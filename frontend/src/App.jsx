@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './index.css';
 
-const API_URL = 'http://localhost:3005/api/query';
+const API_URL = '/api/query';
 
 const PDF_QUESTIONS = [
   {
@@ -23,7 +23,7 @@ const PDF_QUESTIONS = [
     question: "3. En el diccionario de datos de puede almacenar datos de diversos objetos. Elige las opciones que indican los objetos que crees que almacena:",
     options: [
       { id: 'a', text: 'índices/ vistas/ bloques' },
-      { id: 'b', text: 'base de datos/ tablas/ índices', correct: true },
+      { id: 'b', text: 'base de datos/ tablas/ índices' },
       { id: 'c', text: 'triggers/ bloques/ vistas' },
       { id: 'd', text: 'índices/ sinónimos/ vistas', correct: true },
       { id: 'e', text: 'Ninguna es correcta.' }
@@ -36,7 +36,7 @@ const PDF_QUESTIONS = [
     options: [
       { id: 'a', text: 'No colaboran con la seguridad de la base de datos.' },
       { id: 'b', text: 'Todas las vistas son actualizables.' },
-      { id: 'c', text: 'Permite mantener la integridad de los datos.' },
+      { id: 'c', text: 'Permite mantener la integridad de los datos.', correct: true },
       { id: 'd', text: 'En su definición se usa una consulta SQL.', correct: true },
       { id: 'e', text: 'Todas son correctas.' }
     ]
@@ -83,6 +83,17 @@ const PDF_QUESTIONS = [
     question: "Sumativa Q7: Respecto a los triggers, selecciona las afirmaciones que consideres correctas:",
     options: [
       { id: 'a', text: 'El programador puede controlar la actualización desde la aplicación.' },
+      { id: 'b', text: 'Su definición se almacena en el diccionario de datos.', correct: true },
+      { id: 'c', text: 'Ninguna de las opciones es correcta.' },
+      { id: 'd', text: 'Se puede programar que se ejecute automáticamente con cualquier sentencia DML.', correct: true }
+    ]
+  },
+  {
+    id: 105,
+    type: 'multiple',
+    question: "Ejemplo Sumativa Q3: Respecto a los triggers, selecciona las afirmaciones que consideres correctas:",
+    options: [
+      { id: 'a', text: 'El programador puede controlar la actualización desde la aplicación.' },
       { id: 'b', text: 'Permite aumentar la complejidad de los programas de aplicaciones.' },
       { id: 'c', text: 'Se puede programar que se ejecute automáticamente con cualquier sentencia DML.', correct: true },
       { id: 'd', text: 'Su definición se almacena en el diccionario de datos.', correct: true },
@@ -90,9 +101,9 @@ const PDF_QUESTIONS = [
     ]
   },
   {
-    id: 105,
+    id: 106,
     type: 'multiple',
-    question: "Sumativa Q4: En una consulta con una sola tabla se puede incluir:",
+    question: "Ejemplo Sumativa Q4: En una consulta con una sola tabla se puede incluir:",
     options: [
       { id: 'a', text: 'Funciones sumarias.', correct: true },
       { id: 'b', text: 'Test de Rango.', correct: true },
@@ -403,7 +414,7 @@ function PracticalQueries() {
     <div>
       {PDF_QUESTIONS.filter(q => q.type === 'practical').map(q => (
         <div className="card" key={q.id}>
-          <img src="/image.png" alt="Esquema Base de Datos" style={{maxWidth: '600px', margin: '0 auto', display: 'block', borderRadius: '8px', marginBottom: '1rem', border: '1px solid var(--border-color)'}} />
+          <img src="/image.png" alt="Esquema Base de Datos" style={{width: '100%', maxWidth: '600px', height: 'auto', margin: '0 auto', display: 'block', borderRadius: '8px', marginBottom: '1rem', border: '1px solid var(--border-color)'}} />
           <div className="card-title">{q.question}</div>
           <QueryRunner expectedQuery={q.expected} />
         </div>
@@ -417,7 +428,7 @@ function AdditionalQueries() {
     <div>
       {ADDITIONAL_QUERIES.map((q, i) => (
         <div className="card" key={i}>
-          <img src="/image.png" alt="Esquema Base de Datos" style={{maxWidth: '600px', margin: '0 auto', display: 'block', borderRadius: '8px', marginBottom: '1rem', border: '1px solid var(--border-color)'}} />
+          <img src="/image.png" alt="Esquema Base de Datos" style={{width: '100%', maxWidth: '600px', height: 'auto', margin: '0 auto', display: 'block', borderRadius: '8px', marginBottom: '1rem', border: '1px solid var(--border-color)'}} />
           <div className="card-title">{q.title}</div>
           <p style={{marginBottom: '1rem', color: 'var(--text-muted)'}}>{q.description}</p>
           <QueryRunner expectedQuery={q.expected} />
