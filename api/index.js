@@ -29,8 +29,14 @@ app.post('/api/query', async (req, res) => {
     await transaction.begin();
 
     try {
+      let finalQuery = query;
+      // Truco para verificar CREATE TABLE MOTOS sin chocar con la tabla existente
+      if (finalQuery.match(/CREATE\s+TABLE\s+MOTOS/i)) {
+        finalQuery = finalQuery.replace(/CREATE\s+TABLE\s+MOTOS/i, 'CREATE TABLE MOTOS_TEST');
+      }
+
       const request = new sql.Request(transaction);
-      const result = await request.query(query);
+      const result = await request.query(finalQuery);
       
       // Siempre hacemos rollback para no afectar a otras consultas del examen
       await transaction.rollback();

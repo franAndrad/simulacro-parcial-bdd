@@ -6,10 +6,10 @@ const API_URL = 'http://localhost:3005/api/query';
 const PDF_QUESTIONS = [
   {
     id: 1,
-    type: 'theory',
+    type: 'practical',
     question: "1. El comando CREATE TABLE que se presenta a continuación está realizado en base a la tabla Motos... Se pide la reescritura con la definición de las PK y FK e indicando que el atributo Fecha_Lanzamiento no sea inferior a la fecha actual.",
     context: "CREATE TABLE MOTOS (Modelo varchar (10), Marca varchar (2), Cod_Segmento int, Precio float, Fecha_Lanzamiento datetime)",
-    answer: "CREATE TABLE MOTOS (\n  Modelo varchar(10),\n  Marca varchar(2),\n  Cod_Segmento int,\n  Precio float,\n  Fecha_Lanzamiento datetime CHECK (Fecha_Lanzamiento >= GETDATE()),\n  PRIMARY KEY (Modelo, Marca),\n  FOREIGN KEY (Cod_Segmento) REFERENCES SEGMENTOS(Cod)\n)"
+    expected: "CREATE TABLE MOTOS (\n  Modelo varchar(10),\n  Marca varchar(2),\n  Cod_Segmento int,\n  Precio float,\n  Fecha_Lanzamiento datetime CHECK (Fecha_Lanzamiento >= GETDATE()),\n  PRIMARY KEY (Modelo, Marca),\n  FOREIGN KEY (Cod_Segmento) REFERENCES SEGMENTOS(Cod)\n)"
   },
   {
     id: 2,
@@ -110,13 +110,13 @@ const PDF_QUESTIONS = [
   {
     id: 8,
     type: 'practical',
-    question: "8. Listar todas las motos con sus características. Incluir en el listado: modelo, marca, descripción del segmento, nombre de la característica y valor.",
+    question: "8. Listar todas las motos con sus características. Incluir en el listado: modelo, marca, descripción del segmento (con alias 'Segmento'), nombre de la característica (con alias 'Caracteristica') y valor.",
     expected: "SELECT M.Modelo, M.Marca, S.Descrip AS Segmento, C.Nombre AS Caracteristica, CM.Valor FROM MOTOS M JOIN SEGMENTOS S ON M.Cod_Segmento = S.Cod JOIN CARACTxMOTO CM ON M.Modelo = CM.Modelo AND M.Marca = CM.Marca JOIN CARACTERISTICAS C ON CM.Cod_caracteristica = C.Cod;"
   },
   {
     id: 9,
     type: 'practical',
-    question: "9. Mostrar id y nombre de ciudad, junto con la cantidad de clientes que son de esa ciudad, pero sólo cuando la cantidad de clientes en la ciudad sea mayor a 300.",
+    question: "9. Mostrar id y nombre de ciudad, junto con la cantidad de clientes (con alias 'Cantidad_Clientes') que son de esa ciudad, pero sólo cuando la cantidad de clientes en la ciudad sea mayor a 300.",
     expected: "SELECT CI.Id, CI.Nombre, COUNT(CL.Nro_doc) AS Cantidad_Clientes FROM CIUDADES CI JOIN CLIENTES CL ON CI.Id = CL.Ciudad GROUP BY CI.Id, CI.Nombre HAVING COUNT(CL.Nro_doc) > 300;"
   },
   {
@@ -128,7 +128,7 @@ const PDF_QUESTIONS = [
   {
     id: 11,
     type: 'practical',
-    question: "11. Mostrar legajo, nombre y apellido, junto con el total vendido en dinero (monto) del vendedor que más motos del modelo 'Sahara' vendió.",
+    question: "11. Mostrar legajo, nombre y apellido, junto con el total vendido en dinero (monto, con alias 'Total_Vendido') del vendedor que más motos del modelo 'Sahara' vendió.",
     expected: "SELECT E.Legajo, E.Nombre, E.Apellido, SUM(V.Monto) AS Total_Vendido FROM EMPLEADOS E JOIN VENTAS V ON E.Legajo = V.Legajo_vend WHERE V.Modelo = 'Sahara' GROUP BY E.Legajo, E.Nombre, E.Apellido HAVING COUNT(1) >= ALL ( SELECT COUNT(1) FROM VENTAS V2 WHERE V2.Modelo = 'Sahara' GROUP BY V2.Legajo_vend );"
   }
 ];
@@ -146,17 +146,17 @@ const ADDITIONAL_QUERIES = [
   },
   {
     title: "2. Cliente con más compras",
-    description: "Cuál es el cliente con más ventas en total.",
+    description: "Cuál es el cliente con más ventas en total. (Usar alias 'cant_ventas' para el conteo)",
     expected: "SELECT c.Tipo_doc, c.Nro_doc, c.Apellido, c.Nombres, COUNT(1) as cant_ventas FROM CLIENTES c JOIN VENTAS v ON c.Nro_doc = v.Nro_doc_cli AND c.Tipo_doc = v.Tipo_doc_cli GROUP BY c.Tipo_doc, c.Nro_doc, c.Apellido, c.Nombres HAVING COUNT(1) >= ALL (SELECT COUNT(1) FROM VENTAS v2 GROUP BY v2.Nro_doc_cli, v2.Tipo_doc_cli )"
   },
   {
     title: "3. Cliente con más facturas por mes (Año Actual)",
-    description: "Cuál es el cliente con más compras en cada mes del año actual.",
+    description: "Cuál es el cliente con más compras en cada mes del año actual. (Usar alias 'Mes' para el mes y 'cant_facturas' para el conteo)",
     expected: "SELECT c.Tipo_doc, c.Nro_doc, c.Apellido, c.Nombres, MONTH(v.Fecha) AS Mes, COUNT(1) as cant_facturas FROM CLIENTES c JOIN VENTAS v ON c.Nro_doc = v.Nro_doc_cli AND c.Tipo_doc = v.Tipo_doc_cli WHERE YEAR(GETDATE()) = YEAR(v.Fecha) GROUP BY c.Tipo_doc, c.Nro_doc, c.Apellido, c.Nombres, YEAR(v.Fecha), MONTH(v.Fecha) HAVING COUNT(1) >= ALL (SELECT COUNT(1) FROM VENTAS v2 WHERE YEAR(v2.Fecha) = YEAR(v.Fecha) AND MONTH(v2.Fecha) = MONTH(v.Fecha) GROUP BY v2.Nro_doc_cli, v2.Tipo_doc_cli )"
   },
   {
     title: "4. Cliente que compró a más vendedores distintos",
-    description: "Mostrar id (nro_doc) y apellido/nombre del cliente que compró motos a la mayor cantidad de empleados diferentes.",
+    description: "Mostrar id (nro_doc) y apellido/nombre del cliente que compró motos a la mayor cantidad de empleados diferentes. (Usar alias 'cant_vendedores')",
     expected: "SELECT c.Nro_doc, c.Apellido, c.Nombres, COUNT(DISTINCT v.Legajo_vend) as cant_vendedores FROM CLIENTES c JOIN VENTAS v ON c.Nro_doc = v.Nro_doc_cli AND c.Tipo_doc = v.Tipo_doc_cli GROUP BY c.Nro_doc, c.Apellido, c.Nombres HAVING COUNT(DISTINCT v.Legajo_vend) >= ALL ( SELECT COUNT(DISTINCT v2.Legajo_vend) FROM VENTAS v2 GROUP BY v2.Nro_doc_cli, v2.Tipo_doc_cli )"
   },
   {
@@ -171,7 +171,7 @@ const ADDITIONAL_QUERIES = [
   },
   {
     title: "7. La moto más vendida",
-    description: "Mostrar la marca y modelo de la moto con mayor cantidad de ventas.",
+    description: "Mostrar la marca y modelo de la moto con mayor cantidad de ventas. (Usar alias 'total_ventas')",
     expected: "SELECT v.Modelo, v.Marca, COUNT(1) as total_ventas FROM VENTAS v GROUP BY v.Modelo, v.Marca HAVING COUNT(1) >= ALL ( SELECT COUNT(1) FROM VENTAS v2 GROUP BY v2.Modelo, v2.Marca )"
   }
 ];
